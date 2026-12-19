@@ -32,7 +32,20 @@ function checkMargin(text: string, cap: number): number {
   return margin;
 }
 
+function checkPunchline(text: string): void {
+  const beats = ["hid one shoe", "fruit snacks", "dance party", "in the fridge"];
+  let cursor = -1;
+  for (const beat of beats) {
+    const at = text.indexOf(beat);
+    if (at < 0) throw new Error(`missing story beat "${beat}"`);
+    if (at <= cursor) throw new Error(`story beat "${beat}" is out of order`);
+    cursor = at;
+  }
+  if (!text.endsWith("fridge.")) throw new Error("the fridge reveal must close the line");
+}
+
 validate(ENTRY);
+checkPunchline(ENTRY);
 console.log(`Margin under the ${MAX_CHARS}-char gate: ${checkMargin(ENTRY, MAX_CHARS)} chars`);
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 mkdirSync(dirname(out), { recursive: true });
